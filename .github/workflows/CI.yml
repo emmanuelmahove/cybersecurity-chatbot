@@ -20,14 +20,10 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 9.0.x
-        
-    - name: Restore dependencies
-      run: dotnet restore
+        dotnet-version: 4.7.2
       
     - name: Build
-      run: dotnet build --no-restore
-      continue-on-error: false
+      run: msbuild CyberChatBotGUI.sln /p:Configuration=Debug
       
     - name: Test
-      run: dotnet test --no-build --verbosity normal
+      run: vstest.console.exe CyberChatBotGUI.dll
