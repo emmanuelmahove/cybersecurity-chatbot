@@ -1,0 +1,31 @@
+﻿<Window x:Class="CyberChatBotGUI.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CyberChatBotGUI"
+        mc:Ignorable="d"
+        Title="SplashWindow" Height="600" Width="500"
+        WindowStyle="None"
+        WindowStartupLocation="CenterScreen"
+        Background="#011d33">
+    <Grid>
+        <Image Name="imgLogo" HorizontalAlignment="Center" Height="558" VerticalAlignment="Center" Source="/Media/logo_image.png" RenderTransformOrigin="0.291,0.169" Width="503">
+            <Image.RenderTransform>
+                <TranslateTransform/>
+            </Image.RenderTransform>
+            <Image.Triggers>
+                <EventTrigger RoutedEvent="Image.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation
+                                Storyboard.TargetProperty="RenderTransform.Y"
+                                From="0.0" To="20.0" Duration="0:0:1"
+                                AutoReverse="True" RepeatBehavior="Forever" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Image.Triggers>
+        </Image>
+    </Grid>
+</Window>

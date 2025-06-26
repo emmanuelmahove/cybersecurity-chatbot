@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:CyberChatBotGUI"
         mc:Ignorable="d"
-        Title="Cyber Chat Bot" Height="600" Width="500">
+        Title="Cyber Chat Bot" Height="600" Width="500"
+        WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="47*"/>
@@ -15,9 +16,9 @@
         <ListBox x:Name="txtMessages" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,54,10,91" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Grid.ColumnSpan="2">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <StackPanel Orientation="Vertical" Margin="0,5,0,5">
+                    <StackPanel Orientation="Vertical" Margin="0,5,0,5" Background="{Binding SenderBkColor}">
                         <TextBlock Text="{Binding SenderName}" Foreground="{Binding SenderColor}" FontWeight="Bold" />
-                        <TextBlock Text="{Binding MessageContent}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding MessageContent}" TextWrapping="Wrap"/>
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>
