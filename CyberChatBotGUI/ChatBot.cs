@@ -29,7 +29,7 @@ namespace CyberChatbotGUI
                 },
                 {
                     "ask you about",
-                    new[]{ "You can ask me for tips on anything cybersecurity-related including:\n- What is cybersecurity\n- Safe password practices\n- Avoiding phishing scams\n- Safe browsing\n- Malware\n- Ransomware\n- Reporting cyber-crime\n- Social engineering\n- Multi-factor authentication\n- Public Wi-Fi" }
+                    new[]{ "You can ask me for tips on anything cybersecurity-related including:\n- What is cybersecurity\n- Safe password practices\n- Avoiding phishing scams\n- Safe browsing\n- Malware\n- Ransomware\n- Reporting cyber-crime\n- Social engineering\n- Multi-factor authentication\n- Public Wi-Fi\n\nYou can also manage cybersecurity tasks using the following commands:\n- Add task \"Title...\" with the description \"Description...\"\n- View tasks\n- Complete task \"task number\"\n- Delete task \"task number\"\n- Remind me about task \"task number\" on \"YYYY-MM-DD\"" }
                 },
                 {
                     "cybersecurity",
@@ -73,6 +73,12 @@ namespace CyberChatbotGUI
                 }
             };
 
+            // Check if task related query and return response
+            string handledTask = ConversationHelper.CheckTaskManagement(query);
+            if (!string.IsNullOrEmpty(handledTask)) return handledTask;
+
+            string taskReminders = ConversationHelper.TaskHelper.CheckReminders();
+
             // Check if follow up question & update query to previous topic
             query = ConversationHelper.CheckFollowUpQuestion(query);
 
@@ -87,7 +93,7 @@ namespace CyberChatbotGUI
                     // Check if user mentioning favourite topic & store it
                     if (ConversationHelper.CheckTopicInterest(query, topic))
                     {
-                        return $"Great! I'll remember that you're interested in {topic}.";
+                        return $"Great! I'll remember that you're interested in {topic}.{taskReminders}";
                     }
 
                     // Check for user's sentiment & return empathatic response
@@ -100,12 +106,12 @@ namespace CyberChatbotGUI
                         response = ConversationHelper.GetRandomResponse(query, responses[topic]);
                     }
 
-                    return response;
+                    return $"{response}{taskReminders}";
                 }
             }
 
             // If no matches return error response
-            return "I didn't quite understand that. Could you rephrase?";
+            return $"I didn't quite understand that. Could you rephrase?{taskReminders}";
         }  
     }
 }

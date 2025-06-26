@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CyberChatBotGUI.Helper;
 
 namespace CyberChatbotGUI.Helper
 {
@@ -10,6 +11,8 @@ namespace CyberChatbotGUI.Helper
         private string FavTopic;
 
         private readonly Random Rand = new Random();
+
+        public readonly TaskManager TaskHelper = new TaskManager();
 
         public string GetRandomResponse(string query, string[] responses)
         {
@@ -101,6 +104,36 @@ namespace CyberChatbotGUI.Helper
 
             // If no sentiment detected return null
             return null;
+        }
+
+        public string CheckTaskManagement(string query)
+        {
+            query = query.ToLower();
+            if (!query.Contains("task")) return null;
+
+            string action = query.Split(null)[0];
+            string response = null;
+
+            switch (action)
+            {
+                case "add":
+                    response = TaskHelper.AddTask(query);
+                    break;
+                case "view":
+                    response = TaskHelper.ViewTasks();
+                    break;
+                case "complete":
+                    response = TaskHelper.CompleteTask(query);
+                    break;
+                case "delete":
+                    response = TaskHelper.DeleteTask(query);
+                    break;
+                case "remind":
+                    response = TaskHelper.SetTaskReminder(query);
+                    break;
+            }
+
+            return response;
         }
     }
 }
