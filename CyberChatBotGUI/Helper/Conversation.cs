@@ -14,7 +14,6 @@ namespace CyberChatbotGUI.Helper
 
         public readonly TaskManager TaskHelper = new TaskManager();
 
-        private bool AttemptingQuiz = false;
         private readonly QuizManager QuizHelper = new QuizManager();
 
         public string GetRandomResponse(string query, string[] responses)
@@ -49,7 +48,7 @@ namespace CyberChatbotGUI.Helper
 
         public string CheckFollowUpQuestion(string query)
         {
-            string[] followUpKeywords = { "more", "confused" };
+            string[] followUpKeywords = { "more", "confused", "elaborate" };
 
             foreach (var keyword in followUpKeywords)
             {
@@ -68,7 +67,7 @@ namespace CyberChatbotGUI.Helper
 
         public bool CheckTopicInterest(string query, string topic)
         {
-            string[] interestKeywords = { "interested", "favourite", "favorite", "like", "love" };
+            string[] interestKeywords = { "interested", "favourite", "favorite", "like", "love", "curious", "passionate" };
 
             foreach (string keyword in interestKeywords)
             {
@@ -146,7 +145,7 @@ namespace CyberChatbotGUI.Helper
     
         public string CheckActivityLog(string query)
         {
-            string[] logPhrases = { "show activity log", "what have you done for me" };
+            string[] logPhrases = { "show activity log", "what have you done for me", "show actions", "list activity log", "view activity log" };
 
             foreach (string phrase in logPhrases)
             {
@@ -166,7 +165,7 @@ namespace CyberChatbotGUI.Helper
             {
                 return QuizHelper.CheckAnswer(query);
             }
-            else if (query.ToLower().Contains("start quiz"))
+            else if (query.ToLower().Contains("start quiz") || query.ToLower().Contains("start test"))
             {
                 return QuizHelper.StartQuiz();
             }
