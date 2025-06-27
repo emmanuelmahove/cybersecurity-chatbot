@@ -29,7 +29,7 @@ namespace CyberChatbotGUI
                 },
                 {
                     "ask you about",
-                    new[]{ "You can ask me for tips on anything cybersecurity-related including:\n- What is cybersecurity\n- Safe password practices\n- Avoiding phishing scams\n- Safe browsing\n- Malware\n- Ransomware\n- Reporting cyber-crime\n- Social engineering\n- Multi-factor authentication\n- Public Wi-Fi\n\nYou can also manage cybersecurity tasks using the following commands:\n- Add task \"Title...\" with the description \"Description...\"\n- View tasks\n- Complete task \"task number\"\n- Delete task \"task number\"\n- Remind me about task \"task number\" on \"YYYY-MM-DD\"" }
+                    new[]{ "You can ask me for tips on anything cybersecurity-related including:\n- What is cybersecurity\n- Safe password practices\n- Avoiding phishing scams\n- Safe browsing\n- Malware\n- Ransomware\n- Reporting cyber-crime\n- Social engineering\n- Multi-factor authentication\n- Public Wi-Fi\n\nYou can also manage cybersecurity tasks using the following commands:\n- Add task \"Title...\" with the description \"Description...\"\n- View tasks\n- Complete task \"task number\"\n- Delete task \"task number\"\n- Remind me about task \"task number\" on \"YYYY-MM-DD\"\n\nTo view your recent actions, use the command:\nShow activity log" }
                 },
                 {
                     "cybersecurity",
@@ -76,6 +76,10 @@ namespace CyberChatbotGUI
             // Check if task related query and return response
             string handledTask = ConversationHelper.CheckTaskManagement(query);
             if (!string.IsNullOrEmpty(handledTask)) return handledTask;
+
+            // Check if activity log related query and return response
+            string logs = ConversationHelper.CheckActivityLog(query);
+            if (!string.IsNullOrEmpty(logs)) return logs;
 
             string taskReminders = ConversationHelper.TaskHelper.CheckReminders();
 

@@ -73,6 +73,9 @@ namespace CyberChatbotGUI.Helper
                 if (query.ToLower().Contains(keyword))
                 {
                     FavTopic = topic; // Store the user's favourite topic for use later
+
+                    LogManager.LogFavouriteTopic(FavTopic);
+
                     return true;
                 }
             }
@@ -96,6 +99,8 @@ namespace CyberChatbotGUI.Helper
                 {
                     string empathy = sentiments[keyword];
                     string tip = GetRandomResponse("tip", responses);
+
+                    LogManager.LogSentiment(keyword);
 
                     // Respond with empathy and a tip to help the user
                     return $"{empathy}:\n{tip}";
@@ -134,6 +139,22 @@ namespace CyberChatbotGUI.Helper
             }
 
             return response;
+        }
+    
+        public string CheckActivityLog(string query)
+        {
+            string[] logPhrases = { "show activity log", "what have you done for me" };
+
+            foreach (string phrase in logPhrases)
+            {
+                // If the phrases are dectected then return list of activity log
+                if (query.ToLower().Contains(phrase))
+                {
+                    return LogManager.Review();
+                }
+            }
+
+            return null;
         }
     }
 }

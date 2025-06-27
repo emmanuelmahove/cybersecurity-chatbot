@@ -106,6 +106,7 @@ namespace CyberChatBotGUI.Helper
             }
 
             Tasks.Add(newTask);
+            LogManager.LogTaskAdded(newTask);
 
             return $"Task #{newTask.ID} {taskTitle} added. Use the following command to set a reminder:\n\nRemind me about task \"{newTask.ID}\" on \"YYYY-MM-DD HH:mm\"";
         }
@@ -131,6 +132,9 @@ namespace CyberChatBotGUI.Helper
                 {
                     Tasks[taskIndex].Reminder = reminderDate;
                     Tasks[taskIndex].ReminderSet = true;
+
+                    LogManager.LogTaskReminderSet(Tasks[taskIndex]);
+
                     return $"Set reminder for task #{info[0]} \"{Tasks[taskIndex].Title}\" on the {info[1]}";
                 }
                 else
@@ -171,7 +175,7 @@ namespace CyberChatBotGUI.Helper
 
             foreach (Task task in Tasks)
             {
-                if (!task.Completed && task.Reminder <= timeNow)
+                if (!task.Completed && task.ReminderSet && task.Reminder <= timeNow)
                 {
                     tasksDue = true;
                     response += task.ToString();
@@ -201,6 +205,8 @@ namespace CyberChatBotGUI.Helper
             else
             {
                 Tasks[taskIndex].Completed = true;
+
+                LogManager.LogTaskCompleted(Tasks[taskIndex]);
             }
 
             return $"Marked task #{info[0]} \"{Tasks[taskIndex].Title}\" as completed.";
@@ -224,6 +230,8 @@ namespace CyberChatBotGUI.Helper
             else
             {
                 Tasks.RemoveAt(taskIndex);
+
+                LogManager.LogTaskDeleted(Tasks[taskIndex]);
             }
 
             return $"Deleted task #{info[0]} \"{Tasks[taskIndex].Title}\".";
