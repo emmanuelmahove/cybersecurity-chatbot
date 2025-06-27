@@ -229,12 +229,13 @@ namespace CyberChatBotGUI.Helper
             }
             else
             {
+                Task deletedTask = Tasks[taskIndex];
                 Tasks.RemoveAt(taskIndex);
 
-                LogManager.LogTaskDeleted(Tasks[taskIndex]);
-            }
+                LogManager.LogTaskDeleted(deletedTask);
 
-            return $"Deleted task #{info[0]} \"{Tasks[taskIndex].Title}\".";
+                return $"Deleted task #{info[0]} \"{deletedTask.Title}\".";
+            }
         }
     }
 }
