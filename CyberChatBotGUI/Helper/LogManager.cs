@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CyberChatBotGUI.Helper
 {
@@ -73,6 +70,14 @@ namespace CyberChatBotGUI.Helper
         {
             ActivityType activity = ActivityType.NPL;
             string desc = $"User sentiment saved: \"{sentiment}\"";
+
+            ActivityLogs.Add(new ActivityLog(activity, desc));
+        }
+
+        public static void LogQuizResult(int score, int maxScore)
+        {
+            ActivityType activity = ActivityType.Quiz;
+            string desc = $"Quiz attempted: Scored {score}/{maxScore}";
 
             ActivityLogs.Add(new ActivityLog(activity, desc));
         }

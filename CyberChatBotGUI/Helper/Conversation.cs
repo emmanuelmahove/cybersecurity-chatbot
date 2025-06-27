@@ -14,6 +14,9 @@ namespace CyberChatbotGUI.Helper
 
         public readonly TaskManager TaskHelper = new TaskManager();
 
+        private bool AttemptingQuiz = false;
+        private readonly QuizManager QuizHelper = new QuizManager();
+
         public string GetRandomResponse(string query, string[] responses)
         {
             bool needsTip = query.ToLower().Contains("tip");
@@ -152,6 +155,20 @@ namespace CyberChatbotGUI.Helper
                 {
                     return LogManager.Review();
                 }
+            }
+
+            return null;
+        }
+    
+        public string CheckQuiz(string query)
+        {
+            if (QuizHelper.AttemptingQuiz)
+            {
+                return QuizHelper.CheckAnswer(query);
+            }
+            else if (query.ToLower().Contains("start quiz"))
+            {
+                return QuizHelper.StartQuiz();
             }
 
             return null;

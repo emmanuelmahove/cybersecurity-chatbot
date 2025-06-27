@@ -56,6 +56,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Helper\LogManager.cs" />
+    <Compile Include="Helper\QuizManager.cs" />
     <Compile Include="Helper\TaskManager.cs" />
     <Compile Include="SplashWindow.xaml.cs">
       <DependentUpon>SplashWindow.xaml</DependentUpon>

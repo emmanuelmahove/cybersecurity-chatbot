@@ -29,7 +29,7 @@ namespace CyberChatbotGUI
                 },
                 {
                     "ask you about",
-                    new[]{ "You can ask me for tips on anything cybersecurity-related including:\n- What is cybersecurity\n- Safe password practices\n- Avoiding phishing scams\n- Safe browsing\n- Malware\n- Ransomware\n- Reporting cyber-crime\n- Social engineering\n- Multi-factor authentication\n- Public Wi-Fi\n\nYou can also manage cybersecurity tasks using the following commands:\n- Add task \"Title...\" with the description \"Description...\"\n- View tasks\n- Complete task \"task number\"\n- Delete task \"task number\"\n- Remind me about task \"task number\" on \"YYYY-MM-DD\"\n\nTo view your recent actions, use the command:\nShow activity log" }
+                    new[]{ "You can ask me for tips on anything cybersecurity-related including:\n- What is cybersecurity\n- Safe password practices\n- Avoiding phishing scams\n- Safe browsing\n- Malware\n- Ransomware\n- Reporting cyber-crime\n- Social engineering\n- Multi-factor authentication\n- Public Wi-Fi\n\nYou can also manage cybersecurity tasks using the following commands:\n- Add task \"Title...\" with the description \"Description...\"\n- View tasks\n- Complete task \"task number\"\n- Delete task \"task number\"\n- Remind me about task \"task number\" on \"YYYY-MM-DD\"\n\nTo view your recent actions, use the command:\nShow activity log\n\nTo attempt a quiz, use the command:\nStart quiz" }
                 },
                 {
                     "cybersecurity",
@@ -72,6 +72,10 @@ namespace CyberChatbotGUI
                     new[]{ "Public Wi-Fi is usually offered for free at malls, hotels and restaurants however this comes at a cost - lack of privacy and security. Hackers can take advantage of this open access to hack you.", "Tip 1 - Use a VPN (virtual private network).", "Tip 2 - Keep your device software up-to-date.", "Tip 3 - Turn off file-sharing capabilities on your device.", "Tip 4 - Avoid signing into accounts that contain personal information, including social media and online banking." }
                 }
             };
+
+            // Check if quiz related query and handle response
+            string quiz = ConversationHelper.CheckQuiz(query);
+            if (!string.IsNullOrEmpty(quiz)) return quiz;
 
             // Check if task related query and return response
             string handledTask = ConversationHelper.CheckTaskManagement(query);
@@ -117,5 +121,6 @@ namespace CyberChatbotGUI
             // If no matches return error response
             return $"I didn't quite understand that. Could you rephrase?{taskReminders}";
         }  
+
     }
 }
