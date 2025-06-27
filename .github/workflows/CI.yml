@@ -30,5 +30,7 @@ jobs:
     - name: Build
       run: msbuild CyberChatBotGUI.sln /p:Configuration=Debug
       
-    - name: Test
-      run: vstest.console.exe CyberChatBotGUI.dll
+  # Execute all unit tests in the solution
+    - name: Execute unit tests
+      run: dotnet test
+
