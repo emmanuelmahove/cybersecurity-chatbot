@@ -32,8 +32,8 @@ namespace CyberChatBotGUI
         { 
             SenderName = senderName;
             MessageContent = messageContent;
-            SenderColor = senderName == "Maximus" ? "#FF2E3DA4" : "#FF0DAF40";
-            SenderBkColor = senderName == "Maximus" ? "Transparent" : "#FFEDEDED";
+            SenderColor = senderName == "Maximus" ? "#11b1f7" : "#00ffa6";
+            SenderBkColor = senderName == "Maximus" ? "Transparent" : "#494f52";
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
